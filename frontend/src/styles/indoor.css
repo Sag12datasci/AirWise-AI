@@ -1,0 +1,722 @@
+
+/* Indoor page layout */
+
+.indoor-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header */
+
+.indoor-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.indoor-header-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.indoor-header-info span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.indoor-header-info svg {
+  color: var(--primary);
+}
+
+.indoor-header-info .indoor-demo-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #DDF7F1;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+/* Indoor AQI hero */
+
+.indoor-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    #DDF7F1,
+    #EAF8F5
+  );
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.indoor-hero-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.indoor-hero-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.indoor-hero-content h2 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.indoor-hero-content h3 {
+  font-size: 36px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.indoor-hero-content p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+.indoor-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--primary-dark);
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+.indoor-gauge {
+  width: 180px;
+  flex-shrink: 0;
+}
+
+.indoor-gauge svg {
+  width: 100%;
+  display: block;
+}
+
+/* Section headings */
+
+.indoor-section-heading {
+  margin-bottom: 18px;
+}
+
+.indoor-section-heading h2 {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.indoor-section-heading p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* Pollutant cards */
+
+.indoor-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.indoor-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.indoor-metric-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #DDF7F1;
+  color: var(--primary);
+  border-radius: 12px;
+}
+
+.indoor-metric-name {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.indoor-metric-value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.indoor-metric-value strong {
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.indoor-metric-value span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.indoor-unavailable {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Room comparison */
+
+.room-comparison-card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.room-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #F3FBF8;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+
+.room-item:hover {
+  background: #EAF6F2;
+}
+
+.room-item-active {
+  background: #DDF7F1;
+  border-color: var(--primary);
+}
+
+.room-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: white;
+  border-radius: 12px;
+  color: var(--primary);
+}
+
+.room-information {
+  flex: 1;
+  min-width: 0;
+}
+
+.room-information h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.room-information span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+.room-aqi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.room-aqi strong {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.room-aqi span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.room-arrow {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  .indoor-page {
+    gap: 18px;
+  }
+
+  .indoor-hero {
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .indoor-hero-content h2 {
+    font-size: 20px;
+  }
+
+  .indoor-hero-content h3 {
+    font-size: 26px;
+  }
+
+  .indoor-gauge {
+    width: 110px;
+  }
+
+  .indoor-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .indoor-metric-card {
+    padding: 16px;
+  }
+
+  .indoor-metric-value strong {
+    font-size: 26px;
+  }
+
+  .room-comparison-card {
+    padding: 16px;
+  }
+
+  .room-item {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .indoor-section-heading h2 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .indoor-gauge {
+    width: 90px;
+  }
+
+  .indoor-hero-content h3 {
+    font-size: 22px;
+  }
+}
+
+
+/* Indoor two-column layout */
+
+.indoor-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Shared indoor cards */
+
+.indoor-advice-card,
+.indoor-trend-card,
+.indoor-checklist-card {
+  min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Ventilation comparison */
+
+.ventilation-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ventilation-comparison > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: #F3FBF8;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.ventilation-comparison svg {
+  color: var(--primary);
+}
+
+.ventilation-comparison span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.ventilation-comparison strong {
+  font-size: 18px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Recommendation items */
+
+.indoor-advice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.indoor-advice-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: #DDF7F1;
+  border-radius: 12px;
+  color: var(--primary);
+}
+
+.indoor-advice-item h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.indoor-advice-item p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.indoor-info-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  margin-top: 16px;
+  border-radius: 12px;
+  background: #EAF6F2;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.indoor-info-note svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+/* Purifier calculator */
+
+.purifier-calculator {
+  background: #F3FBF8;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.purifier-calculator-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.purifier-calculator-heading svg {
+  color: var(--primary);
+}
+
+.purifier-calculator-heading h3 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.purifier-input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.purifier-input-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.purifier-input-grid input,
+.purifier-input-grid select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.purifier-input-grid input:focus,
+.purifier-input-grid select:focus {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 1px;
+}
+
+.purifier-result {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #DDF7F1;
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 18px;
+}
+
+.purifier-result svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.purifier-result > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.purifier-result span,
+.purifier-result p {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.purifier-result strong {
+  color: var(--primary-dark);
+  font-size: 26px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Indoor trend */
+
+.indoor-trend-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.indoor-trend-heading > svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.indoor-trend-chart {
+  height: 280px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Healthy home checklist */
+
+.indoor-reset-button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: #EAF6F2;
+  border: none;
+  border-radius: 10px;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.indoor-checklist-progress {
+  padding: 16px;
+  background: #F3FBF8;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.indoor-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.indoor-progress-label span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.indoor-progress-label svg,
+.indoor-progress-label strong {
+  color: var(--primary);
+}
+
+.indoor-progress-track {
+  height: 9px;
+  border-radius: 20px;
+  background: #E2F2EE;
+  overflow: hidden;
+}
+
+.indoor-progress-track > div {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 20px;
+  transition: width 250ms ease;
+}
+
+.indoor-checklist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.indoor-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: #F3FBF8;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text-primary);
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+
+.indoor-checklist-item > svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.indoor-checklist-item h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.indoor-checklist-item p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.indoor-task-completed {
+  background: #EDF8EF;
+  border-color: #BCE5AC;
+}
+
+.indoor-task-completed h3 {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+.indoor-completion-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  margin-top: 18px;
+  border-radius: 12px;
+  background: #EDF8EF;
+  color: #318D48;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1200px) {
+  .indoor-two-column {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .indoor-advice-card,
+  .indoor-trend-card,
+  .indoor-checklist-card {
+    padding: 16px;
+  }
+
+  .indoor-two-column {
+    gap: 16px;
+  }
+
+  .ventilation-comparison > div {
+    padding: 12px;
+  }
+
+  .ventilation-comparison strong {
+    font-size: 15px;
+  }
+
+  .indoor-trend-chart {
+    height: 230px;
+  }
+
+  .purifier-result strong {
+    font-size: 22px;
+  }
+
+  .indoor-checklist-item {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indoor-progress-track > div {
+    transition: none;
+  }
+}

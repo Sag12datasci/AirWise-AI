@@ -1,0 +1,115 @@
+
+.mobile-nav,
+.mobile-overlay {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .mobile-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    min-height: var(--mobile-nav-height);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    z-index: 110;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    min-height: 48px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    background: transparent;
+    border: none;
+    padding: 8px 4px;
+  }
+
+  .mobile-nav-link.active {
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  .ai-nav-link svg {
+    background: var(--primary-solid, #0A7278);
+    color: white;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border-radius: 16px;
+    margin-top: -18px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .mobile-overlay {
+    display: flex;
+    align-items: flex-end;
+    position: fixed;
+    inset: 0;
+    background: rgba(23, 59, 77, 0.35);
+    z-index: 105;
+  }
+
+  .mobile-more-menu {
+    width: 100%;
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    padding: 24px;
+    padding-bottom: calc(24px + var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .more-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .more-menu-header button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .more-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .more-menu-link:hover,
+  .more-menu-link.active {
+    background: var(--surface-mint);
+    color: var(--primary);
+  }
+}
+
+@media (max-width: 360px) {
+  .mobile-nav-link {
+    font-size: 11px;
+    padding: 8px 2px;
+  }
+}

@@ -1,0 +1,554 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+:root {
+  /* Brand colours (Light / Verdant Atmosphere) */
+  --primary: #0A7278;
+  --primary-solid: #0A7278;
+  --primary-solid-hover: #07595E;
+  --primary-dark: #005B61;
+  --primary-light: #25B9B1;
+  --accent-green: #65B741;
+
+  /* Radii */
+  --radius-card: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  /* Backgrounds */
+  --background: #F3FBF8;
+  --surface: #FFFFFF;
+  --surface-elevated: #F3FBF8;
+  --surface-mint: #DDF7F1;
+  --surface-sky: #C8F1F5;
+  --surface-muted: #EAF6F2;
+
+  /* Text colours */
+  --text-primary: #173B4D;
+  --text-secondary: #4A6B79;
+  --text-white: #FFFFFF;
+
+  /* AQI colours */
+  --aqi-good: #65B741;
+  --aqi-moderate: #FFCF55;
+  --aqi-unhealthy-sensitive: #FF9F43;
+  --aqi-unhealthy: #FF5252;
+  --aqi-very-unhealthy: #A55EEA;
+  --aqi-hazardous: #800020;
+
+  /* Borders & shadows */
+  --border: #D1EAE2;
+  --border-light: #E2F2EC;
+  --shadow-card: 0 10px 25px -5px rgba(8, 127, 140, 0.08);
+  --shadow-hover: 0 12px 30px rgba(8, 127, 140, 0.12);
+
+  /* Semantic surfaces */
+  --gauge-track: #C8E8DC;
+  --hero-gradient: linear-gradient(135deg, #DDF7F1 0%, #E6F7F7 60%, #F3FBF8 100%);
+  --insight-gradient: linear-gradient(135deg, #DDF7F1, #E6F7F7, #FFFFFF);
+  --soft-panel-bg: rgba(255, 255, 255, 0.78);
+  --warning-bg: #FFF5D9;
+  --warning-border: #F1DCA7;
+  --warning-text: #805B15;
+  --danger-bg: #FFF0F0;
+  --danger-border: #F4C7C7;
+  --danger-text: #9E2A2B;
+  --success-bg: #EDF8EF;
+  --success-border: #BCE5AC;
+  --success-text: #256D3B;
+
+  /* Layout */
+  --sidebar-width: 288px;
+  --header-height: 72px;
+  --mobile-nav-height: 72px;
+
+  /* Typography */
+  --font-family: 'Plus Jakarta Sans', sans-serif;
+
+  /* Transitions */
+  --transition: 200ms ease;
+}
+
+:root[data-theme="dark"] {
+  --primary: #4ED3C6;
+  --primary-solid: #0A7278;
+  --primary-solid-hover: #07595E;
+  --primary-dark: #7CE8DD;
+  --primary-light: #25B9B1;
+  --accent-green: #72C84E;
+
+  --background: #101F24;
+  --surface: #1B3036;
+  --surface-elevated: #243D44;
+  --surface-mint: #1F444A;
+  --surface-sky: #1E3B46;
+  --surface-muted: #243D44;
+
+  --text-primary: #E0F5F1;
+  --text-secondary: #A6C4C3;
+  --text-white: #FFFFFF;
+
+  --border: #345159;
+  --border-light: #2A454D;
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.45);
+
+  --gauge-track: #2D4A52;
+  --hero-gradient: linear-gradient(135deg, #18343B 0%, #1B3942 60%, #1F3C44 100%);
+  --insight-gradient: linear-gradient(135deg, #1B373E, #1F3D46, #1B3036);
+  --soft-panel-bg: rgba(16, 31, 36, 0.65);
+  --warning-bg: #362C17;
+  --warning-border: #6B5320;
+  --warning-text: #FCD34D;
+  --danger-bg: #3B1F23;
+  --danger-border: #7A3840;
+  --danger-text: #FCA5A5;
+  --success-bg: #1B3626;
+  --success-border: #366B4B;
+  --success-text: #86EFAC;
+}
+
+/* Global Dark Mode overrides for surfaces previously using literal light hexes */
+:root[data-theme="dark"] .aqi-hero {
+  background: var(--hero-gradient);
+}
+
+:root[data-theme="dark"] .aqi-demo-label {
+  background: rgba(16, 31, 36, 0.85);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+:root[data-theme="dark"] .ai-insight-card {
+  background: var(--insight-gradient);
+}
+
+:root[data-theme="dark"] .ai-insight-message {
+  background: var(--soft-panel-bg);
+  border: 1px solid var(--border);
+}
+
+:root[data-theme="dark"] .ai-insight-button,
+:root[data-theme="dark"] .new-chat-button,
+:root[data-theme="dark"] .history-new-chat,
+:root[data-theme="dark"] .planner-primary-button,
+:root[data-theme="dark"] .eco-save-button,
+:root[data-theme="dark"] .eco-save-journey,
+:root[data-theme="dark"] .analytics-range-active,
+:root[data-theme="dark"] .analytics-pollutant-active,
+:root[data-theme="dark"] .analytics-impact-link,
+:root[data-theme="dark"] .analytics-export-button,
+:root[data-theme="dark"] .notification-test-button,
+:root[data-theme="dark"] .settings-action-button.primary,
+:root[data-theme="dark"] .ai-nav-link svg,
+:root[data-theme="dark"] .brand-icon,
+:root[data-theme="dark"] .assistant-logo,
+:root[data-theme="dark"] .ai-insight-icon,
+:root[data-theme="dark"] .chat-send-button,
+:root[data-theme="dark"] .chat-message.user .chat-avatar {
+  background: var(--primary-solid);
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .analytics-impact-link:hover,
+:root[data-theme="dark"] .analytics-export-button:hover,
+:root[data-theme="dark"] .eco-save-journey:hover,
+:root[data-theme="dark"] .planner-primary-button:hover,
+:root[data-theme="dark"] .ai-insight-button:hover {
+  background: var(--primary-solid-hover);
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .insight-mode-badge.generative,
+:root[data-theme="dark"] .insight-refresh-button {
+  background: var(--surface-elevated);
+  color: var(--primary);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .insight-mode-badge.fallback,
+:root[data-theme="dark"] .assistant-status-pill.fallback,
+:root[data-theme="dark"] .message-mode-badge.fallback {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border-color: var(--warning-border);
+}
+
+:root[data-theme="dark"] .assistant-status-pill.generative,
+:root[data-theme="dark"] .message-mode-badge.generative {
+  background: var(--surface-mint);
+  color: var(--primary);
+}
+
+:root[data-theme="dark"] .assistant-status-pill.warning,
+:root[data-theme="dark"] .assistant-error-banner {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+:root[data-theme="dark"] .assistant-retry-button {
+  background: var(--surface-elevated);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+:root[data-theme="dark"] .forecast-track,
+:root[data-theme="dark"] .indoor-progress-track,
+:root[data-theme="dark"] .activity-progress-track,
+:root[data-theme="dark"] .analytics-distribution-track,
+:root[data-theme="dark"] .transport-bar-track,
+:root[data-theme="dark"] .eco-progress-track {
+  background: var(--surface-elevated);
+}
+
+:root[data-theme="dark"] .env-status-error {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+:root[data-theme="dark"] .env-status-warning,
+:root[data-theme="dark"] .chat-storage-warning,
+:root[data-theme="dark"] .activity-warning {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+:root[data-theme="dark"] .env-badge-live {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+:root[data-theme="dark"] .env-badge-estimated {
+  background: var(--surface-elevated);
+  color: var(--primary);
+}
+
+:root[data-theme="dark"] .env-badge-warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+:root[data-theme="dark"] .env-badge-error {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+:root[data-theme="dark"] .env-retry-button {
+  background: var(--surface-elevated);
+}
+
+/* Header dropdowns & selectors */
+:root[data-theme="dark"] .header-location-icon,
+:root[data-theme="dark"] .header-city-option.active,
+:root[data-theme="dark"] .global-search-icon {
+  background: var(--surface-mint);
+}
+
+:root[data-theme="dark"] .header-geolocation-option small,
+:root[data-theme="dark"] .header-location-note {
+  background: var(--surface-elevated);
+}
+
+/* AI Assistant surfaces */
+:root[data-theme="dark"] .prompt-card,
+:root[data-theme="dark"] .message-bubble,
+:root[data-theme="dark"] .chat-input-form,
+:root[data-theme="dark"] .chat-sidebar,
+:root[data-theme="dark"] .assistant-context-bar,
+:root[data-theme="dark"] .typing-indicator,
+:root[data-theme="dark"] .typing-indicator-card {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .prompt-card:hover,
+:root[data-theme="dark"] .chat-message.user .message-bubble,
+:root[data-theme="dark"] .conversation-active,
+:root[data-theme="dark"] .new-chat-button,
+:root[data-theme="dark"] .welcome-icon,
+:root[data-theme="dark"] .chat-avatar,
+:root[data-theme="dark"] .history-toggle-button,
+:root[data-theme="dark"] .history-icon-button {
+  background: var(--surface-mint);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .conversation-item,
+:root[data-theme="dark"] .md-table-wrap {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .md-table th {
+  background: var(--surface-elevated);
+}
+
+:root[data-theme="dark"] .md-code-block {
+  background: #0B161A;
+  border: 1px solid var(--border);
+}
+
+:root[data-theme="dark"] .clear-history-button {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+:root[data-theme="dark"] .message-meta-note {
+  color: var(--warning-text);
+}
+
+/* Indoor, Planner, Eco, Analytics, Map, Settings */
+:root[data-theme="dark"] .indoor-hero,
+:root[data-theme="dark"] .best-window-card,
+:root[data-theme="dark"] .eco-hero,
+:root[data-theme="dark"] .settings-about-hero {
+  background: var(--hero-gradient);
+}
+
+:root[data-theme="dark"] .settings-about-logo,
+:root[data-theme="dark"] .settings-version-badge {
+  background: var(--surface-elevated);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+:root[data-theme="dark"] .indoor-hero-tag,
+:root[data-theme="dark"] .eco-hero-tag,
+:root[data-theme="dark"] .best-window-icon,
+:root[data-theme="dark"] .best-window-metrics > div,
+:root[data-theme="dark"] .room-icon,
+:root[data-theme="dark"] .planner-secondary-button,
+:root[data-theme="dark"] .activity-item,
+:root[data-theme="dark"] .exposure-metric,
+:root[data-theme="dark"] .ventilation-comparison > div,
+:root[data-theme="dark"] .purifier-calculator,
+:root[data-theme="dark"] .indoor-checklist-progress,
+:root[data-theme="dark"] .indoor-checklist-item,
+:root[data-theme="dark"] .room-item,
+:root[data-theme="dark"] .station-list-item,
+:root[data-theme="dark"] .station-detail-metrics > div,
+:root[data-theme="dark"] .analytics-range-group,
+:root[data-theme="dark"] .analytics-range-button,
+:root[data-theme="dark"] .analytics-pattern-card,
+:root[data-theme="dark"] .analytics-export-button,
+:root[data-theme="dark"] .analytics-pollutant-stat,
+:root[data-theme="dark"] .analytics-pollutant-button,
+:root[data-theme="dark"] .eco-stat-card,
+:root[data-theme="dark"] .eco-journey-item,
+:root[data-theme="dark"] .eco-alternative-card,
+:root[data-theme="dark"] .eco-challenge-item,
+:root[data-theme="dark"] .settings-choice-card,
+:root[data-theme="dark"] .settings-location-preview,
+:root[data-theme="dark"] .settings-profile-preview,
+:root[data-theme="dark"] .settings-storage-card,
+:root[data-theme="dark"] .settings-privacy-panel,
+:root[data-theme="dark"] .settings-data-action,
+:root[data-theme="dark"] .settings-info-note {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .indoor-metric-icon,
+:root[data-theme="dark"] .indoor-advice-icon,
+:root[data-theme="dark"] .indoor-demo-badge,
+:root[data-theme="dark"] .planner-demo-badge,
+:root[data-theme="dark"] .purifier-result,
+:root[data-theme="dark"] .activity-icon,
+:root[data-theme="dark"] .station-list-item:hover,
+:root[data-theme="dark"] .station-active,
+:root[data-theme="dark"] .room-item-active,
+:root[data-theme="dark"] .settings-choice-card.active,
+:root[data-theme="dark"] .settings-theme-card.active,
+:root[data-theme="dark"] .settings-feature-icon,
+:root[data-theme="dark"] .settings-section-heading svg {
+  background: var(--surface-mint);
+  border-color: var(--primary);
+}
+
+:root[data-theme="dark"] .indoor-info-note,
+:root[data-theme="dark"] .indoor-reset-button,
+:root[data-theme="dark"] .planner-icon-button,
+:root[data-theme="dark"] .analytics-note,
+:root[data-theme="dark"] .eco-info-note {
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .indoor-task-completed,
+:root[data-theme="dark"] .indoor-completion-message,
+:root[data-theme="dark"] .activity-completed,
+:root[data-theme="dark"] .eco-challenge-completed,
+:root[data-theme="dark"] .eco-completion-message,
+:root[data-theme="dark"] .carbon-positive,
+:root[data-theme="dark"] .settings-saved-status {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+:root[data-theme="dark"] .carbon-positive strong,
+:root[data-theme="dark"] .eco-completion-message,
+:root[data-theme="dark"] .eco-completion-message svg {
+  color: var(--success-text);
+}
+
+:root[data-theme="dark"] .carbon-negative {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+
+:root[data-theme="dark"] .carbon-negative strong,
+:root[data-theme="dark"] .carbon-negative svg {
+  color: var(--warning-text);
+}
+
+:root[data-theme="dark"] .settings-action-button {
+  background: var(--surface-mint);
+  border-color: var(--border);
+  color: var(--primary-dark);
+}
+
+:root[data-theme="dark"] .settings-action-button:hover:not(:disabled) {
+  background: var(--surface-elevated);
+}
+
+:root[data-theme="dark"] .settings-profile-badge,
+:root[data-theme="dark"] .settings-header-icon,
+:root[data-theme="dark"] .settings-profile-avatar,
+:root[data-theme="dark"] .settings-avatar,
+:root[data-theme="dark"] .settings-tech-tags span,
+:root[data-theme="dark"] .analytics-demo-badge,
+:root[data-theme="dark"] .analytics-impact-period,
+:root[data-theme="dark"] .analytics-metric-icon,
+:root[data-theme="dark"] .analytics-export-icon,
+:root[data-theme="dark"] .analytics-impact-icon,
+:root[data-theme="dark"] .analytics-range-button:hover:not(.analytics-range-active),
+:root[data-theme="dark"] .eco-demo-badge,
+:root[data-theme="dark"] .eco-empty-icon,
+:root[data-theme="dark"] .eco-feature-icon,
+:root[data-theme="dark"] .transport-selected-tag,
+:root[data-theme="dark"] .eco-alternative-impact,
+:root[data-theme="dark"] .eco-history-comparison,
+:root[data-theme="dark"] .eco-alternative-top .eco-category {
+  background: var(--surface-mint);
+  color: var(--primary-dark);
+}
+
+:root[data-theme="dark"] .eco-summary-card,
+:root[data-theme="dark"] .carbon-result-card,
+:root[data-theme="dark"] .transport-selected,
+:root[data-theme="dark"] .eco-empty-history,
+:root[data-theme="dark"] .eco-history-item,
+:root[data-theme="dark"] .eco-reset-button,
+:root[data-theme="dark"] .analytics-export-preview,
+:root[data-theme="dark"] .analytics-export-note,
+:root[data-theme="dark"] .env-status-loading {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .eco-reset-button {
+  color: var(--primary-dark);
+}
+
+:root[data-theme="dark"] .carbon-comparison-message,
+:root[data-theme="dark"] .analytics-range-options,
+:root[data-theme="dark"] .transport-bar-track {
+  background: var(--surface-muted);
+}
+
+:root[data-theme="dark"] .eco-reward-card {
+  background: var(--hero-gradient);
+  border: 1px solid var(--border);
+}
+
+:root[data-theme="dark"] .eco-progress-track {
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] .eco-delete-button {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+:root[data-theme="dark"] .delete-activity,
+:root[data-theme="dark"] .settings-action-button.danger,
+:root[data-theme="dark"] .settings-feature-icon.danger {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .chat-input-form textarea,
+:root[data-theme="dark"] .global-search-input-row input,
+:root[data-theme="dark"] .header-city-search input,
+:root[data-theme="dark"] .map-search input,
+:root[data-theme="dark"] .map-filter select,
+:root[data-theme="dark"] .settings-input-wrapper input {
+  background-color: transparent;
+}
+
+/* Recharts & Leaflet Dark Mode support */
+:root[data-theme="dark"] .recharts-default-tooltip,
+:root[data-theme="dark"] .analytics-chart-tooltip {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"] .leaflet-popup-content-wrapper,
+:root[data-theme="dark"] .leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .station-popup h3 {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .station-popup small {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .leaflet-control-zoom a,
+:root[data-theme="dark"] .leaflet-control-attribution {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .leaflet-control-attribution a {
+  color: var(--primary);
+}
+
+/* Reduced motion enforcement across all CSS */
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-reduced-motion="true"] .env-spinner,
+html[data-reduced-motion="true"] .page-loader-icon,
+html[data-reduced-motion="true"] .typing-indicator span {
+  animation: none !important;
+}

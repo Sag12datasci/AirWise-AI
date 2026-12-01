@@ -1,0 +1,1065 @@
+
+/* Eco page layout */
+
+.eco-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.eco-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+/* Header */
+
+.eco-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eco-header-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.eco-header-info span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.eco-header-info svg {
+  color: var(--primary);
+}
+
+.eco-header-info .eco-demo-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #DDF7F1;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+/* Hero section */
+
+.eco-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    #DDF7F1,
+    #EDF8E8
+  );
+  box-shadow: var(--shadow-card);
+}
+
+.eco-hero-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.eco-hero-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 16px;
+}
+
+.eco-hero-content h2 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.eco-hero-content p {
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-top: 12px;
+}
+
+.eco-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 9px 14px;
+  border-radius: 20px;
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 18px;
+}
+
+.eco-hero-illustration {
+  width: 190px;
+  flex-shrink: 0;
+}
+
+.eco-hero-illustration svg {
+  width: 100%;
+  display: block;
+}
+
+/* Shared cards */
+
+.eco-card {
+  min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.eco-section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.eco-section-heading h2 {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.eco-section-heading p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.eco-section-heading > svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Carbon calculator */
+
+.carbon-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.carbon-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.carbon-form input[type="number"],
+.carbon-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.carbon-form input:focus,
+.carbon-form select:focus {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 1px;
+}
+
+.carbon-range input {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.carbon-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+.carbon-select-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Calculation results */
+
+.carbon-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.carbon-result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  border-radius: 16px;
+  background: #F3FBF8;
+  border: 1px solid var(--border);
+}
+
+.carbon-result-card svg {
+  color: var(--primary);
+}
+
+.carbon-result-card span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.carbon-result-card strong {
+  font-size: 32px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.carbon-positive {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.carbon-positive strong {
+  color: var(--success-text);
+}
+
+.carbon-negative {
+  background: #FFF5E8;
+  border-color: #F4D5AC;
+}
+
+.carbon-negative strong,
+.carbon-negative svg {
+  color: #B56A26;
+}
+
+.carbon-comparison-message {
+  padding: 14px;
+  margin-top: 16px;
+  border-radius: 12px;
+  background: #EAF6F2;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.carbon-comparison-message strong {
+  color: var(--primary-dark);
+}
+
+.eco-info-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  margin-top: 16px;
+  border-radius: 12px;
+  background: #F3FBF8;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.eco-info-note svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Transport comparison */
+
+.transport-comparison-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.transport-comparison-item {
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+
+.transport-selected {
+  background: #F3FBF8;
+  border-color: var(--border);
+}
+
+.transport-comparison-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.transport-mode-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.transport-mode-name svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.transport-comparison-heading strong {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.transport-selected-tag {
+  background: #DDF7F1;
+  color: var(--primary-dark);
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.transport-bar-track {
+  height: 10px;
+  border-radius: 20px;
+  background: #EAF6F2;
+  overflow: hidden;
+}
+
+.transport-bar-track > div {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 250ms ease;
+}
+
+.eco-chart-note {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-top: 20px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1200px) {
+  .eco-two-column {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .eco-page {
+    gap: 18px;
+  }
+
+  .eco-two-column {
+    gap: 16px;
+  }
+
+  .eco-card,
+  .eco-hero {
+    padding: 16px;
+  }
+
+  .eco-hero {
+    gap: 10px;
+  }
+
+  .eco-hero-content h2 {
+    font-size: 23px;
+  }
+
+  .eco-hero-content p {
+    font-size: 13px;
+  }
+
+  .eco-hero-illustration {
+    width: 100px;
+  }
+
+  .eco-section-heading h2 {
+    font-size: 18px;
+  }
+
+  .carbon-result-card {
+    padding: 14px;
+  }
+
+  .carbon-result-card strong {
+    font-size: 26px;
+  }
+
+  .carbon-select-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .transport-comparison-item {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .eco-hero-illustration {
+    width: 75px;
+  }
+
+  .eco-hero-content h2 {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transport-bar-track > div {
+    transition: none;
+  }
+}
+
+
+/* Sustainable alternatives */
+
+.eco-alternatives-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.eco-alternative-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  min-width: 0;
+  background: #F3FBF8;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.eco-alternative-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.eco-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  background: #DDF7F1;
+  color: var(--primary);
+  border-radius: 12px;
+}
+
+.eco-category {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #EAF6F2;
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.eco-alternative-card h3 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.eco-alternative-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.eco-alternative-impact {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  margin-top: auto;
+  background: #DDF7F1;
+  color: var(--primary-dark);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.eco-alternative-impact svg {
+  flex-shrink: 0;
+}
+
+/* Eco rewards */
+
+.eco-reward-card {
+  padding: 24px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    #DDF7F1,
+    #EDF8E8
+  );
+  margin-bottom: 24px;
+}
+
+.eco-reward-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.eco-reward-heading span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.eco-reward-heading h3 {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 8px 0;
+}
+
+.eco-reward-card p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.eco-reward-heading svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.eco-progress-track {
+  height: 10px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.eco-progress-track > div {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 20px;
+  transition: width 250ms ease;
+}
+
+/* Challenge list */
+
+.eco-challenge-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.eco-challenge-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  width: 100%;
+  min-width: 0;
+  background: #F3FBF8;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.eco-challenge-item > svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.eco-challenge-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.eco-challenge-content h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.eco-challenge-content p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.eco-challenge-content span {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.eco-challenge-completed {
+  background: #EDF8EF;
+  border-color: #BCE5AC;
+}
+
+.eco-challenge-completed h3 {
+  text-decoration: line-through;
+}
+
+.eco-completion-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--success-bg);
+  color: var(--success-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.eco-reset-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  margin-top: 20px;
+  background: #EAF6F2;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Responsive design */
+
+@media (max-width: 1200px) {
+  .eco-alternatives-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .eco-alternatives-grid,
+  .eco-challenge-list {
+    grid-template-columns: 1fr;
+  }
+
+  .eco-alternative-card,
+  .eco-challenge-item,
+  .eco-reward-card {
+    padding: 16px;
+  }
+
+  .eco-reward-heading h3 {
+    font-size: 30px;
+  }
+
+  .eco-feature-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-progress-track > div {
+    transition: none;
+  }
+}
+
+/* Save Journey Button */
+
+.eco-save-journey {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 14px 18px;
+  margin-top: 20px;
+  background: var(--primary-solid, #0A7278);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+
+.eco-save-journey:hover {
+  background: var(--primary-solid-hover, #07595E);
+}
+
+.eco-save-journey:active {
+  transform: scale(0.98);
+}
+
+.eco-save-journey:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.eco-save-journey svg {
+  flex-shrink: 0;
+}
+
+.eco-save-journey:focus-visible {
+  outline: 3px solid #25B9B1;
+  outline-offset: 3px;
+}
+
+
+
+/* ========================================
+   ENVIRONMENTAL IMPACT SUMMARY
+======================================== */
+
+.eco-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.eco-summary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  background: #F3FBF8;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: box-shadow 200ms ease;
+}
+
+.eco-summary-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.eco-summary-card > span:first-of-type {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.eco-summary-card > strong {
+  display: block;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.eco-summary-card > span:last-of-type {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+
+/* ========================================
+   JOURNEY HISTORY - EMPTY STATE
+======================================== */
+
+.eco-empty-history {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 36px 24px;
+  margin-top: 20px;
+  background: #F3FBF8;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.eco-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  background: #DDF7F1;
+  color: var(--primary);
+  border-radius: 50%;
+}
+
+.eco-empty-history h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.eco-empty-history p {
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+
+/* ========================================
+   JOURNEY HISTORY - SAVED RECORDS
+======================================== */
+
+.eco-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.eco-history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  background: #F3FBF8;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.eco-history-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eco-history-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.eco-history-title h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.eco-history-title p {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.eco-delete-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: #FCEAEA;
+  border: 1px solid #F2CECE;
+  border-radius: 10px;
+  color: #C94C4C;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+
+.eco-delete-button:hover {
+  background: #F8D6D6;
+}
+
+.eco-history-comparison {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #DDF7F1;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.eco-history-comparison svg {
+  color: var(--primary);
+}
+
+.eco-history-comparison strong {
+  color: var(--primary-dark);
+}
+
+.eco-history-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.eco-history-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.eco-history-metrics span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.eco-history-metrics strong {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 16px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.eco-history-metrics strong.eco-history-positive {
+  color: #318D48;
+}
+
+.eco-history-metrics strong.eco-history-negative {
+  color: #B56A26;
+}
+
+.eco-clear-history {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 18px;
+  margin-top: 20px;
+  background: #FFFFFF;
+  border: 1px solid #E9BABA;
+  border-radius: 12px;
+  color: #C94C4C;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+
+.eco-clear-history:hover {
+  background: #FCEAEA;
+}
+
+.eco-delete-button:focus-visible,
+.eco-clear-history:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   RESPONSIVE LAYOUT
+======================================== */
+
+@media (max-width: 1200px) {
+  .eco-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .eco-summary-grid {
+    gap: 10px;
+  }
+
+  .eco-summary-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .eco-summary-card > strong {
+    font-size: 26px;
+  }
+
+  .eco-summary-card > span:first-of-type {
+    font-size: 12px;
+  }
+
+  .eco-history-item {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .eco-history-metrics {
+    gap: 8px;
+  }
+
+  .eco-history-metrics > div {
+    padding: 10px;
+  }
+
+  .eco-history-metrics strong {
+    font-size: 13px;
+  }
+
+  .eco-empty-history {
+    padding: 28px 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .eco-history-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-summary-card,
+  .eco-delete-button,
+  .eco-clear-history {
+    transition: none;
+  }
+}
